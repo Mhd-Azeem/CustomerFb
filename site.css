@@ -319,3 +319,16 @@ body::after {
 }
 @media(max-width:400px){.gp-toggle{font-size:.75rem;padding:5px}.header-row .brand strong{font-size:1.05rem}.header-row .brand small{font-size:.7rem}}
 @media(max-width:650px){.footer-links{flex-basis:auto;width:100%}}
+
+/* UI/UX 2.3.2: reversible stack transitions */
+@media(max-width:1024px){
+.gp-menu:not([hidden]){transform:translateX(-105%);opacity:0;transition:transform .36s cubic-bezier(.22,.75,.25,1),opacity .28s ease}
+.gp-shade:not([hidden]){opacity:0;transition:opacity .36s ease}
+.gp-front{animation:none;transform:translateX(40%) perspective(600px) rotateY(0deg) scale(.92);transition:transform .36s cubic-bezier(.22,.75,.25,1)}
+.gp-rear{transform:translateX(40%) rotate(0deg);transition:transform .36s cubic-bezier(.22,.75,.25,1)}
+.gp-menu.gp-open{transform:translateX(0);opacity:1}
+.gp-shade.gp-open{opacity:1}
+.gp-shade.gp-open .gp-front{transform:perspective(600px) rotateY(-14deg)}
+.gp-shade.gp-open .gp-rear{transform:rotate(-7deg)}
+}
+@media(prefers-reduced-motion:reduce){.gp-menu:not([hidden]),.gp-shade:not([hidden]),.gp-front,.gp-rear{transition:none}}
