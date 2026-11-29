@@ -63,7 +63,13 @@ const label=({en:'Menu',ta:'பட்டி',si:'මෙනුව',hi:'मेन�
 const button=document.createElement('button');button.type='button';button.className='gp-toggle';button.textContent='☰';button.setAttribute('aria-label',label);button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','gp-menu');header.append(button);
 const menu=document.createElement('nav');menu.id='gp-menu';menu.className='gp-menu';menu.hidden=true;menu.setAttribute('aria-label',label);
 const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',({en:'Close',ta:'மூடு',si:'වසන්න',hi:'बंद करें',ne:'बन्द गर्नुहोस्',ml:'അടയ്ക്കുക'})[lang]||'Close');menu.append(close);
-for(const a of nav.querySelectorAll('a'))menu.append(a.cloneNode(true));
+const footerLinks=document.querySelector('.footer-links');
+const sourceLinks=footerLinks?.querySelectorAll('a');
+const home=nav.querySelector('a');
+if(home)menu.append(home.cloneNode(true));
+for(const a of (sourceLinks?.length?sourceLinks:nav.querySelectorAll('a')))if(!home||a.href!==home.href)menu.append(a.cloneNode(true));
+document.body.classList.add('gp-menu-ready');
+button.append(document.createTextNode(' '+label));
 const shade=document.createElement('div');shade.className='gp-shade';shade.hidden=true;shade.setAttribute('aria-hidden','true');
 const rear=document.createElement('div');rear.className='gp-rear';const front=document.createElement('div');front.className='gp-front';const logo=header.querySelector('img');if(logo){const img=logo.cloneNode();img.alt='';front.append(img);}shade.append(rear,front);document.body.append(shade,menu);
 const media=matchMedia('(max-width:1024px)');let inerted=[];
