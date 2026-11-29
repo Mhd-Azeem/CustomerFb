@@ -253,3 +253,36 @@ details > div p:last-child { margin-block-end: 0; }
 .vacancy-terms dt { font-weight: 700; }
 .vacancy-terms dd { margin: 0; overflow-wrap: anywhere; }
 .salary-notice { margin: 0 0 16px; color: var(--forest); font-size: 1.18rem; }
+
+/* Fixed feathered household-work illustration: decorative; the image asset lives at /maid-watermark.webp */
+body::after {
+  content: "";
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: min(52vw, 650px);
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+  background: url("/maid-watermark.webp") no-repeat right center / contain;
+  opacity: .13;
+  -webkit-mask-image: radial-gradient(ellipse 78% 80% at 67% 52%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 80% at 67% 52%, #000 30%, transparent 100%);
+  z-index: 2;
+}
+@media (max-width: 850px) {
+  body::after {
+    width: min(75vw, 420px);
+    opacity: .10;
+    background-position: right center;
+  }
+}
+@media (max-width: 560px) {
+  body::after {
+    width: 88vw;
+    opacity: .08;
+    background-position: right 45%;
+    -webkit-mask-image: radial-gradient(ellipse 76% 72% at 70% 50%, #000 24%, transparent 100%);
+    mask-image: radial-gradient(ellipse 76% 72% at 70% 50%, #000 24%, transparent 100%);
+  }
+}
