@@ -265,7 +265,7 @@ body::after {
   height: 100dvh;
   pointer-events: none;
   background: url("/maid-watermark.webp") no-repeat right center / contain;
-  opacity: .13;
+  opacity: .23;
   -webkit-mask-image: radial-gradient(ellipse 78% 80% at 67% 52%, #000 30%, transparent 100%);
   mask-image: radial-gradient(ellipse 78% 80% at 67% 52%, #000 30%, transparent 100%);
   z-index: 2;
@@ -273,14 +273,14 @@ body::after {
 @media (max-width: 850px) {
   body::after {
     width: min(75vw, 420px);
-    opacity: .10;
+    opacity: .20;
     background-position: right center;
   }
 }
 @media (max-width: 560px) {
   body::after {
     width: 88vw;
-    opacity: .08;
+    opacity: .18;
     background-position: right 45%;
     -webkit-mask-image: radial-gradient(ellipse 76% 72% at 70% 50%, #000 24%, transparent 100%);
     mask-image: radial-gradient(ellipse 76% 72% at 70% 50%, #000 24%, transparent 100%);
