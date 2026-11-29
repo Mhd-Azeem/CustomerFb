@@ -314,7 +314,7 @@ class Page:
 {self.metadata(title, desc)}
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="stylesheet" href="/site.css?v={CSS_VERSION}">
-<script defer src="/site.js"></script>
+<script defer src="/site.js?v={sha256((ROOT / 'site.js').read_bytes()).hexdigest()[:12]}"></script>
 </head>
 <body data-alias="{alias}">
 {self.layout(content, topic)}

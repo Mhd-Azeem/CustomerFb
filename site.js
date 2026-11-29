@@ -54,3 +54,24 @@ if (errorTemplate) {
   document.title = errorTemplate.dataset.title;
   document.body.replaceChildren(errorTemplate.content.cloneNode(true));
 }
+
+/* UI/UX 2.3 */
+(()=>{
+const header=document.querySelector('.header-row'),nav=document.querySelector('.mobile-nav');if(!header||!nav)return;
+const lang=document.documentElement.lang;
+const label=({en:'Menu',ta:'பட்டி',si:'මෙනුව',hi:'मेनू',ne:'मेनु',ml:'മെനു'})[lang]||'Menu';
+const button=document.createElement('button');button.type='button';button.className='gp-toggle';button.textContent='☰';button.setAttribute('aria-label',label);button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','gp-menu');header.append(button);
+const menu=document.createElement('nav');menu.id='gp-menu';menu.className='gp-menu';menu.hidden=true;menu.setAttribute('aria-label',label);
+const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',({en:'Close',ta:'மூடு',si:'වසන්න',hi:'बंद करें',ne:'बन्द गर्नुहोस्',ml:'അടയ്ക്കുക'})[lang]||'Close');menu.append(close);
+for(const a of nav.querySelectorAll('a'))menu.append(a.cloneNode(true));
+const shade=document.createElement('div');shade.className='gp-shade';shade.hidden=true;shade.setAttribute('aria-hidden','true');
+const rear=document.createElement('div');rear.className='gp-rear';const front=document.createElement('div');front.className='gp-front';const logo=header.querySelector('img');if(logo){const img=logo.cloneNode();img.alt='';front.append(img);}shade.append(rear,front);document.body.append(shade,menu);
+const media=matchMedia('(max-width:1024px)');let inerted=[];
+function hide(){if(menu.hidden)return;menu.hidden=true;shade.hidden=true;button.setAttribute('aria-expanded','false');for(const el of inerted)el.inert=false;inerted=[];button.focus();}
+function show(){if(!media.matches)return;menu.hidden=false;shade.hidden=false;button.setAttribute('aria-expanded','true');inerted=[...document.body.children].filter(el=>el!==menu&&el!==shade&&!el.inert&&!['SCRIPT','TEMPLATE'].includes(el.tagName));for(const el of inerted)el.inert=true;close.focus();}
+button.addEventListener('click',show);close.addEventListener('click',hide);shade.addEventListener('click',hide);menu.addEventListener('click',e=>{if(e.target.closest('a'))hide();});
+document.addEventListener('keydown',e=>{if(menu.hidden)return;if(e.key==='Escape')hide();if(e.key==='Tab'){const items=[...menu.querySelectorAll('button,a')];if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0].focus();}}});media.addEventListener('change',()=>{if(!media.matches)hide();});
+const loader=document.createElement('div');loader.className='gp-loader';loader.hidden=true;loader.setAttribute('role','status');loader.setAttribute('aria-label',({en:'Loading',ta:'ஏற்றுகிறது',si:'පූරණය වෙමින්',hi:'लोड हो रहा है',ne:'लोड हुँदैछ',ml:'ലോഡ് ചെയ്യുന്നു'})[lang]||'Loading');document.body.append(loader);
+if(document.readyState!=='complete'){loader.hidden=false;window.addEventListener('load',()=>{loader.hidden=true;},{once:true});}
+window.addEventListener('pageshow',()=>{loader.hidden=true;});
+})();
