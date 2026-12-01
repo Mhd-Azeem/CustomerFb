@@ -333,3 +333,8 @@ body::after {
 .gp-shade.gp-open .gp-rear{transform:rotate(-7deg)}
 }
 @media(prefers-reduced-motion:reduce){.gp-menu:not([hidden]),.gp-shade:not([hidden]),.gp-front,.gp-rear{transition:none}}
+
+/* Keep country-specific salary figures visually separate on all screen sizes. */
+.salary-breakdown { display: grid; gap: 8px; margin: 0 0 8px; max-width: 65ch; }
+.salary-breakdown .salary-notice { margin: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.salary-breakdown + .salary-disclaimer { margin-top: 6px; }
