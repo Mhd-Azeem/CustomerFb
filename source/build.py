@@ -150,12 +150,7 @@ class Page:
           <div class="actions">{links}{anchor(self.privacy, t['privacy'])}</div></div>''')
 
     def salary_notice(self):
-        labels = {
-            'en': 'Monthly salary: LKR 170,000',
-            'ta': 'மாதச் சம்பளம்: 170,000 இலங்கை ரூபாய்',
-        }
-        label = labels.get(self.lang)
-        return f'<p class="salary-notice"><strong>{h(label)}</strong></p>' if label else ''
+        return json.loads((SOURCE / 'salary-display.json').read_text()).get(self.lang, '')
 
     def home_content(self):
         t = self.t
@@ -381,3 +376,5 @@ def build():
 
 if __name__ == '__main__':
     build()
+    from organic import publish
+    publish(ROOT, CONFIG, Page, LANG, route, write)

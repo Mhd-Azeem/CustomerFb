@@ -19,3 +19,11 @@ Multilingual static recruitment information and referral website at [gulfpathove
 - Before advertising, review agency authorization, local advertisement approvals and Meta's employment ad category. Verify the landing page and the creative together. The archived video retains older Gulf Cleaner Company branding and is contextualized on the site.
 - Have native speakers review the translations, especially agency, privacy and contract language. Confirm enquiry retention, referral data-sharing procedures and the policy date with the owner or legal reviewer before changing the policy.
 - In Google Search Console, select the verified `gulfpathoverseas.online` property, open Sitemaps, submit `sitemap.xml`, and inspect the canonical English page and representative language pages. Account access and indexing status must be confirmed in Search Console.
+
+## Rapid Organic Growth 1.0
+
+The build validates every canonical sitemap URL and improves localized Oman application-guide search titles and descriptions. Existing salary display is kept in source/salary-display.json so deployment does not revert the checked-in figures. These figures are informational and must be confirmed in the written contract.
+
+First-week actions: submit sitemap in Search Console, inspect /en/jobs/ and /ta/jobs/, then review the other language pages; use approved agency channels to distribute links with utm_source and utm_medium. Measure impressions, clicks, qualified WhatsApp enquiries and placements separately. Optional GA4 event whatsapp_enquiry is emitted only if an authorized analytics tag is already installed; update privacy disclosures before enabling it. Do not send candidate information to analytics.
+
+Google Jobs is blocked until real active agency-approved vacancies are supplied. A dedicated single-vacancy page must have genuine title, full description, posting date, employer, physical location, application route and expiry where applicable. Do not submit information pages to the Indexing API. See https://developers.google.com/search/docs/appearance/structured-data/job-posting and https://developers.google.com/search/apis/indexing-api/v3/prereqs. Owner authorization is needed for API and Search Console. No ranking or seven-day reach guarantee.

@@ -84,3 +84,9 @@ const loader=document.createElement('div');loader.className='gp-loader';loader.h
 if(document.readyState!=='complete'){loader.hidden=false;window.addEventListener('load',()=>{loader.hidden=true;},{once:true});}
 window.addEventListener('pageshow',()=>{loader.hidden=true;});
 })();
+
+/* Organic growth: optional analytics events, no tracker loaded or personal data collected here. */
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="https://wa.me/"]');
+  if (link && typeof window.gtag === 'function') window.gtag('event','whatsapp_enquiry',{page_language:document.documentElement.lang, page_path:location.pathname});
+});
